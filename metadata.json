@@ -1,0 +1,6 @@
+{
+  "name": "GigNest",
+  "description": "Hyperlocal freelance marketplace helping beginner student freelancers prove skills, practice with an AI client, and get hired by nearby local businesses.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
