@@ -47,6 +47,18 @@ function getCoverForSkill(skill: SkillType): string | undefined {
   return undefined;
 }
 
+async function parseJsonResponse<T>(response: Response): Promise<T> {
+  const contentType = response.headers.get("content-type") || "";
+  if (!contentType.includes("application/json")) {
+    throw new Error(
+      response.status === 404
+        ? "AI Client API endpoint (/api/ai-client) was not found. Redeploy with the /api/ai-client.ts serverless function enabled."
+        : `AI Client server returned an unexpected response (HTTP ${response.status}).`
+    );
+  }
+  return (await response.json()) as T;
+}
+
 export const TheNestView: React.FC<TheNestViewProps> = ({
   freelancerName,
   city,
@@ -139,7 +151,7 @@ export const TheNestView: React.FC<TheNestViewProps> = ({
         }),
       });
 
-      const data = (await response.json()) as { reply?: string; error?: string };
+      const data = await parseJsonResponse<{ reply?: string; error?: string }>(response);
       if (!response.ok || !data.reply) {
         throw new Error(data.error || "Unable to reach the AI Client right now.");
       }
@@ -198,10 +210,10 @@ export const TheNestView: React.FC<TheNestViewProps> = ({
         }),
       });
 
-      const data = (await response.json()) as {
+      const data = await parseJsonResponse<{
         evaluation?: PracticeEvaluation;
         error?: string;
-      };
+      }>(response);
       if (!response.ok || !data.evaluation) {
         throw new Error(data.error || "Could not generate client scorecard.");
       }

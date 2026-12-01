@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "api/ai-client.ts": {
+      "maxDuration": 30
+    }
+  }
+}
